@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2025.7.3/core.css">
+    <script type="module" src="https://pyscript.net/releases/2025.7.3/core.js"></script>
+    
+    <title>OBMC JHS Intrams 2026 | Team Finder</title>
+    
+    <style>
+       
+       /* dark mode theme*/
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .main-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 600px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.05);
+        }
+
+        .subtitle {
+            color: #ffffff !important;
+            font-family: 'Arial', sans-serif;
+            font-weight: 600;
+            text-shadow: 0px 0px 10px rgba(255, 255, 255, 0.8);
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            color: #cccccc;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .form-select {
+            background-color: #111;
+            color: white;
+            border: 1px solid #444;
+        }
+
+        .btn-verify {
+            background-color: #ffffff;
+            color: #000000;
+            font-weight: 900;
+            text-transform: uppercase;
+            padding: 15px;
+            border-radius: 5px;
+            transition: 0.3s ease;
+        }
+
+        .btn-verify:hover {
+            background-color: #e0e0e0;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        #image img {
+            border-radius: 15px;
+            max-width: 100%;
+            height: auto;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- subtitle -->
+    <div class="main-card">
+        <div class="text-center">
+            <h2 style="letter-spacing: 3px;">OBMC JHS INTRAMS</h2>
+            <p class="subtitle">Eligibility Checker & Team Assignment</p>
+        </div>
+    <!-- Questions -->
+        <form>
+            <div class="mb-4 text-center">
+                <label class="form-label d-block">Finished Online Registration?</label>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" id="registered" name="registration" value="registered">
+                    <label class="form-check-label" for="registered">YES</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" id="notRegistered" name="registration" value="notRegistered">
+                    <label class="form-check-label" for="notRegistered">NO</label>
+                </div>
+            </div>
+
+            <div class="mb-4 text-center">
+                <label class="form-label d-block">Have Medical Clearance?</label>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" id="cleared" name="clearance" value="cleared">
+                    <label class="form-check-label" for="cleared">YES</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" id="notCleared" name="clearance" value="notCleared">
+                    <label class="form-check-label" for="notCleared">NO</label>
+                </div>
+            </div>
+            <!-- Grade And Section Selector-->
+            <div class="row mb-4">
+                <div class="col-6">
+                    <label class="form-label">Grade</label>
+                    <select id="level" class="form-select">
+                        <option value="7">Grade 7</option>
+                        <option value="8">Grade 8</option>
+                        <option value="9">Grade 9</option>
+                        <option value="10">Grade 10</option>
+                    </select>
+                </div>
+                <div class="col-6">
+                    <label class="form-label">Section</label>
+                    <select id="section" class="form-select">
+                        <option value='ruby'>Ruby</option>
+                        <option value='emerald'>Emerald</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="d-grid">
+                <button type="button" py-click="intrams_checker" class="btn btn-verify">Join the Battle</button>
+            </div>
+        </form>
+
+        <div class="text-center mt-4">
+            <div id="output"></div>
+            <div id="image"></div>
+        </div>
+    </div>
+
+    <py-script src="main.py"></py-script>
+
+</body>
+</html>
